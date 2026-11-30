@@ -1,0 +1,12 @@
+{
+  "name": "Ticket Queue Load Test Env",
+  "image": "://microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers-extra/features/gradle-sdkman:2": {
+      "version": "8.10.2"
+    }
+  },
+  "postCreateCommand": "curl -s https://k6.io | sudo gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg && echo 'deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://k6.io stable main' | sudo tee /etc/apt/sources.list.d/k6.list && sudo apt-get update && sudo apt-get install -y k6 redis-tools",
+  "forwardPorts": [8080]
+}

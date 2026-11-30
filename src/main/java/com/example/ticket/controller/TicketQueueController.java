@@ -18,13 +18,12 @@ public class TicketQueueController {
     @PostMapping("/join")
     public ResponseEntity<?> joinQueue(@RequestParam("eventId") String eventId,
                                         @RequestParam("userId") Long userId) {
-        Long rank = ticketQueueService.registerQueueWithLua(eventId, userId);
+        Long rank = ticketQueueService.registerWithLua (eventId, userId);
 
         if(rank == null) {
-            return ResponseEntity.status(500).body(Map.of("status", "ERROR", "message", "등록에 
-            실패하였습니다."));
+            return ResponseEntity.status(500).body(Map.of("status", "ERROR", "message", "등록에 실패하였습니다."));
         }
-        if(rank == OL) {
+        if(rank == 0L) {
             return ResponseEntity.ok(Map.of("status", "ALLOWED"));
         }
         if(rank < 0) {
@@ -41,12 +40,10 @@ public class TicketQueueController {
         Long rank = ticketQueueService.getWaitRankReadOnly(eventId, userId);
 
         if(rank == null) {
-            return ResponseEntity.ok(Map.of("status", "NOT_REGISTERED", "message", "POST /join으로
-            등록하세요."));
+            return ResponseEntity.ok(Map.of("status", "NOT_REGISTERED", "message", "POST /join으로 등록하세요."));
         }
-        if(rank == OL){
-            return ResponseEntity.ok(Map.of("status", "ALLOWED", "message", "예매 페이지로 진입
-            하세요."));
+        if(rank == 0L){
+            return ResponseEntity.ok(Map.of("status", "ALLOWED", "message", "예매 페이지로 진입하세요."));
         }
         return ResponseEntity.ok(Map.of("status", "WAITING", "waitingCount", rank));
     }
